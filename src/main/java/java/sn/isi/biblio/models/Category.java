@@ -1,18 +1,28 @@
 package java.sn.isi.biblio.models;
 
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
-import lombok.NonNull;
-
-@ToString
-@Setter
-@Getter
-@Builder
 public class Category {
     private int id;
-
-    @NonNull
     private String label;
+
+    public Category() {}
+
+    public Category(String label) {
+        this.label = label;
+    }
+
+    public Category(int id, String label) {
+        this.id = id;
+        this.label = label;
+    }
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+
+    public String getLabel() { return label; }
+    public void setLabel(String label) { this.label = label; }
+
+    @Override
+    public String toString() {
+        return "Category{id=" + id + ", label='" + label + "'}";
+    }
 }

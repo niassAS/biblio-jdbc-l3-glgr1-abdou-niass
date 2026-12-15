@@ -1,26 +1,45 @@
 package java.sn.isi.biblio.models;
 
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
-import lombok.NonNull;
-
-@ToString
-@Setter
-@Getter
-@Builder
-
 public class Student {
     private int id;
-    @NonNull
     private String studentNumber;
-    @NonNull
     private String lastName;
-    @NonNull
     private String firstName;
-    @NonNull
     private String email;
     private String program;
     private String level;
+
+    public Student() {}
+
+    public Student(int id, String studentNumber, String lastName, String firstName,
+                   String email, String program, String level) {
+        this.id = id;
+        this.studentNumber = studentNumber;
+        this.lastName = lastName;
+        this.firstName = firstName;
+        this.email = email;
+        this.program = program;
+        this.level = level;
+    }
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public String getStudentNumber() { return studentNumber; }
+    public void setStudentNumber(String studentNumber) { this.studentNumber = studentNumber; }
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getProgram() { return program; }
+    public void setProgram(String program) { this.program = program; }
+    public String getLevel() { return level; }
+    public void setLevel(String level) { this.level = level; }
+
+    @Override
+    public String toString() {
+        return "Student{id=" + id + ", number='" + studentNumber + "', name='" + firstName + " "
+                + lastName + "', email='" + email + "', program='" + program + "', level='" + level + "'}";
+    }
 }

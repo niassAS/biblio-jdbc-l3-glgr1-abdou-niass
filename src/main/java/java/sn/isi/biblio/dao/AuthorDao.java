@@ -2,9 +2,13 @@ package java.sn.isi.biblio.dao;
 
 import java.sn.isi.biblio.models.Author;
 
-public interface AuthorDao extends GenericDao<Author, Long> {
+import java.util.List;
 
-    Author getById(int id);
+public interface AuthorDao extends GenericDao<Author, Integer> {
 
-    boolean delete(int id);
+    List<Author> findByLastName(String keyword);   // partiel, insensible à la casse
+
+    default int countBooks(int authorId) {
+        return 0;
+    }
 }

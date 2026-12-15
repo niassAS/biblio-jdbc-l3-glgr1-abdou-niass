@@ -1,11 +1,16 @@
 package java.sn.isi.biblio.dao;
 
 import java.sn.isi.biblio.models.Category;
+import java.sn.isi.biblio.models.CategoryWithCount;
 
-public interface CategoryDao extends GenericDao<Category, Long>{
-    Category getById(int id);
+import java.util.List;
+import java.util.Optional;
 
-    boolean delete(int id);
+public interface CategoryDao extends GenericDao<Category, Integer> {
+
+    Optional<Category> findByLabel(String label);
 
     int countBooks(int categoryId);
+
+    List<CategoryWithCount> findAllWithBookCount();
 }
